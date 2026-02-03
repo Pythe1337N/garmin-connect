@@ -23,6 +23,7 @@ import {
     IWorkoutDetail,
     UploadFileType,
     UploadFileTypeTypeValue
+    ICalendarMonth,
 } from './types';
 import Running from './workouts/Running';
 import {
@@ -533,6 +534,19 @@ export default class GarminConnect {
         } catch (error: any) {
             throw new Error(`Error in getHeartRate: ${error.message}`);
         }
+    }
+
+    /**
+     * Get the calendar for a given month.
+     * Returns scheduled workouts, events, and completed activities.
+     * @param year - Full year (e.g. 2026)
+     * @param month - 0-indexed month (0 = January, 11 = December)
+     */
+    async getCalendar(year?: number, month?: number): Promise<ICalendarMonth> {
+        const now = new Date();
+        const y = year ?? now.getFullYear();
+        const m = month ?? now.getMonth();
+        return this.get<ICalendarMonth>(this.url.CALENDAR(y, m));
     }
 
     async get<T>(url: string, data?: any) {

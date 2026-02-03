@@ -471,3 +471,6 @@ export interface IDailyStepsType {
     totalDistance: number;
     totalSteps: number;
 }
+
+// Calendar
+export { ICalendarItem, ICalendarMonth } from './calendar';

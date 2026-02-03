@@ -95,7 +95,13 @@ export class UrlClass {
         }
         return `${this.GC_API}/workout-service/workout`;
     }
+    CALENDAR(year: number, month: number) {
+        return `${this.GC_API}/calendar-service/year/${year}/month/${month}`;
+    }
     get WORKOUTS() {
         return `${this.GC_API}/workout-service/workouts`;
     }
 }
+
+// Calendar Service - added by RexClaws
+// See: https://connectapi.garmin.com/calendar-service/year/{YYYY}/month/{0-indexed-month}
